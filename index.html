@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>FitCare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="nav" id="mainNav">
+    <div class="logo" id='navlogo'onclick="showPage('homePage')">FitCare.</div>
+
+        <div class="nav-links">
+            <button onclick="showPage('homePage')">Home</button>
+            <button onclick="showPage('calculatorPage')">Calculators</button>
+            <button onclick="showPage('reportPage')">Report</button>
+            <button onclick="showPage('profilePage')">You</button>
+        </div>
+    </nav>
+    <!-- LOGIN -->
+<section id="loginPage" class="page active">
+    <div id="centerLogo">FitCare.</div>
+    <div class="login-zoom-wrapper">
+
+        <div class="container">
+            <div class="content login-box">
+
+            <h2>Welcome to FitCare</h2>
+            <p class="subtitle">Your fitness journey starts here</p>
+
+            <input id="loginEmail" placeholder="Email">
+            <input id="loginPassword" type="password" placeholder="Password">
+
+            <button onclick="loginUser()" class="main-btn">
+                Login
+            </button>
+            <button onclick="signupUser()" class="main-btn">
+                Create Account
+            </button>
+     </div>
+    </div>
+        </div>
+    </div>
+</section>
+    <!-- HOME -->
+    <section id="homePage" class="page">
+        <div class="container">
+            <div class="content">
+
+                <h1>FitCare- Your AI-powered fitness partner.</h1>
+                <h2 class="subtitle">
+                    Slowly but steadily, You'll achieve what you always wanted 
+                </h2>
+
+                <button id="generatePlan" class="main-btn">
+                    What should I do today?
+                </button>
+
+                <div class="cards">
+                    <div class="card highlight">
+                        <h2>Status</h2>
+                        <p id="statusText"></p>
+                    </div>
+
+                    <div class="card highlight">
+                        <h2>BMI</h2>
+                        <h3 id="bmiValue"></h3>
+                    </div>
+
+                    <div class="card">
+                        <h2>Today's Plan</h2>
+                        <h3 id="taskText"></h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section id="calculatorPage" class="page">
+        <div class="container">
+            <div class="content">
+    
+                <h2>Physiological Parameters</h2>
+    
+                <div class="calc-layout">
+    
+                    <!-- LEFT INPUT -->
+                    <div class="input-card">
+    
+                        <div class="slider">
+                            Height: <span id="heightValue"></span> cm
+                            <input id="height" type="range" min="140" max="200">
+                        </div>
+    
+                        <div class="slider">
+                            Weight: <span id="weightValue"></span> kg
+                            <input id="weight" type="range" min="40" max="120">
+                        </div>
+    
+                        <div class="slider">
+                            Age: <span id="ageValue"></span> yrs
+                            <input id="age" type="range" min="15" max="60">
+                        </div>
+    
+                        <div class="slider">
+                            Waist: <span id="waistValue"></span> cm
+                            <input id="waist" type="range" min="60" max="120">
+                        </div>
+                        <button onclick="saveMetrics()" class="main-btn">
+                            Save My Data
+                        </button>
+                    </div>
+    
+                    <!-- RIGHT RESULT -->
+                    <div class="result-card">
+    
+                        <div class="bmi-circle">
+                            <div class="circle">
+                                <span id="calcBMI"></span>
+                                <small>BMI</small>
+                            </div>
+                        </div>
+    
+                        <div class="status" id="calcStatus"></div>
+    
+                        <div class="result-grid">
+                            <div class="mini-card">
+                                <h4>BMR</h4>
+                                <p id="calcBMR"></p>
+                            </div>
+                            <div class="mini-card">
+                                <h4>Body Fat</h4>
+                                <p id="calcFat"></p>
+                            </div>
+                            <div class="mini-card">
+                                <h4>Waist Risk</h4>
+                                <p id="calcWaist"></p>
+                            </div>
+                            <div class="mini-card">
+                                <h4>Metabolic Age</h4>
+                                <p id="calcAge"></p>
+                            </div>
+                        </div>
+    
+                    </div>
+                    
+                </div>
+    
+            </div>
+        </div>
+    </section>
+
+<section id="profilePage" class="page">
+    <div class="container">
+        <div class="content">
+
+            <h2>Your Profile</h2>
+
+            <div class="calc-layout">
+
+                <!-- LEFT FORM -->
+                <div class="input-card">
+
+                    <div class="profile-grid">
+                        <input id="p_name" placeholder="Name">
+                        <input id="p_age" placeholder="Age">
+                        <input id="p_gender" placeholder="Gender">
+                        <input id="p_activity" placeholder="Activity Level">
+                        <input id="p_goal" placeholder="Goal">
+                        <input id="p_conditions" placeholder="Conditions">
+                    </div>
+
+                    <button onclick="saveProfile(); loadProfileUI();" class="main-btn">
+                        Save Profile
+                    </button>
+                    <button onclick="logoutUser()" class="main-btn logout-btn">
+                        Logout
+                    </button>
+
+                </div>
+
+                <!-- RIGHT SUMMARY -->
+                <div class="result-card">
+                
+                    <div class="profile-card">
+                
+                        <!-- AVATAR -->
+                        <div class="avatar" id="avatarCircle">
+                            <span id="avatarText">A</span>
+                        </div>
+                
+                        <!-- NAME -->
+                        <h3 id="s_name">Your Name</h3>
+                
+                        <!-- TAGS -->
+                        <div class="profile-tags">
+                            <span id="s_goal" class="tag"></span>
+                            <span id="s_activity" class="tag"></span>
+                            <span id="s_conditions" class="tag danger"></span>
+                        </div>
+                
+                        <!-- SMALL INFO -->
+                        <p class="profile-meta">
+                            Age: <span id="s_age"></span>
+                        </p>
+                
+                    </div>
+                
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- REPORT -->
+    <section id="reportPage" class="page">
+        <div class="container">
+            <div class="content">
+
+                <h2>Health Report</h2>
+                <div id="reportOutput"></div>
+                <button id="reportBtn" onclick="generateReport()" class="main-btn">
+                    Generate Report
+                </button>
+
+                
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AI CHAT -->
+    <section id="aiPage" class="page">
+        <div class="chat-wrapper">
+
+            <div id="chatOutput"></div>
+
+            <div class="chat-box">
+            <input id="chatInput" placeholder="Type message..." />
+            <button onclick="sendMessage()">Send</button>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+
+</html>
